@@ -1,0 +1,154 @@
+/* Enterprise Control Room CSS - Refined */
+
+/* --- 1. Global Reset & Theme --- */
+:root {
+    --bg-dark: #121416;
+    --bg-panel: #1b1e21;
+    --bg-header: #0e1012;
+    --text-primary: #e0e0e0;
+    --text-secondary: #a0a0a0;
+    --accent-blue: #0078d4;
+    --color-normal: #28a745;
+    --color-warning: #ffc107;
+    --color-critical: #dc3545;
+    --border-subtle: #2d3035;
+    --font-stack: 'Segoe UI', 'Inter', 'Roboto', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    font-family: var(--font-stack);
+    color: var(--text-primary);
+}
+
+.stApp {
+    background-color: var(--bg-dark);
+}
+
+/* Make headers pop less aggressively, more clean */
+h1,
+h2,
+h3 {
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+h4 {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 0.5rem;
+    display: inline-block;
+}
+
+/* --- 2. KPI / Data Blocks --- */
+.metric-card {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--border-subtle);
+    /* Default neutral Accent */
+    border-radius: 4px;
+    padding: 1.2rem;
+    margin-bottom: 0.5rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.metric-card.accent-normal {
+    border-left-color: var(--color-normal);
+}
+
+.metric-card.accent-warning {
+    border-left-color: var(--color-warning);
+    background-color: rgba(255, 193, 7, 0.03);
+}
+
+.metric-card.accent-critical {
+    border-left-color: var(--color-critical);
+    background-color: rgba(220, 53, 69, 0.05);
+}
+
+.metric-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.metric-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.1;
+    display: block;
+}
+
+.metric-context {
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    display: block;
+}
+
+/* --- 3. Emergency Action Banner --- */
+.emergency-banner {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.emergency-banner.critical {
+    border: 1px solid var(--color-critical);
+    background: linear-gradient(90deg, rgba(220, 53, 69, 0.1) 0%, rgba(27, 30, 33, 1) 50%);
+    box-shadow: inset 0 0 20px rgba(220, 53, 69, 0.1);
+}
+
+.emergency-banner.warning {
+    border: 1px solid var(--color-warning);
+    background: linear-gradient(90deg, rgba(255, 193, 7, 0.1) 0%, rgba(27, 30, 33, 1) 50%);
+}
+
+.action-header {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.action-instruction {
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* --- 4. Sidebar --- */
+section[data-testid="stSidebar"] {
+    background-color: var(--bg-header);
+    border-right: 1px solid #333;
+}
+
+/* --- 5. Streamlit Dataframe Overrides --- */
+div[data-testid="stDataFrame"] {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.85rem;
+}
+
+/* Clean up table header background */
+thead tr th {
+    background-color: #25282c !important;
+    color: var(--text-secondary) !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+}
